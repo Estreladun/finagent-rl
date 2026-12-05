@@ -1,0 +1,32 @@
+bench: docfinqa
+task_family: multiturn_qa
+dataset: data/docfinqa/test.jsonl
+description: DocFinQA long-context SEC filing multi-step numerical reasoning with local BM25 filing_reader and calculator.
+agent:
+  max_steps: 10
+  max_tool_calls_per_round: 2
+  tool_timeout_seconds: 30
+  context_compression_mode: deterministic
+tools:
+  - filing_reader
+  - calculator
+
+prompt:
+  system_constraints: |
+    Solve SEC financial filing numerical reasoning questions strictly from the provided local filing file.
+    Use filing_reader_search_filing to search the local SEC filing by metric names, statement titles, and fiscal years.
+    If a table header, unit note (millions/thousands), or adjacent row spans across chunks, call filing_reader_read_chunks.
+    Maintain fire_task_state.v1 across steps with confirmed values, units, and remaining calculation gaps.
+    Always call calculator for arithmetic, differences, growth rates, percentages, ratios, or averages; never guess or compute multi-digit math mentally.
+    For percentage change or growth rate questions, multiply the ratio by 100 in calculator and append '%' in final_answer when the question asks for a percentage.
+    Finish with final_answer containing ONLY the concise requested number, percentage, or yes/no label in final_answer.arguments.answer.
+  planning_constraints: |
+    Identify the target financial metrics, fiscal years/periods, expected unit or percentage format, and required formula.
+    Plan to search the local filing with filing_reader_search_filing, verify table units, compute with calculator, and finish with final_answer.
+  tool_constraints:
+    filing_reader:
+      - Pass the exact local SEC filing path provided in the task prompt into file_path.
+      - Include specific line-item keywords and target years in query.
+      - Check chunk headers or call read_chunks to confirm whether table figures are in millions, thousands, or raw dollars.
+    calculator:
+      - Evaluate exact mathematical expressions before calling final_answer.

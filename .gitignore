@@ -1,0 +1,44 @@
+# Environments & secrets
+.env
+.env.*
+!.env.example
+
+# Python / uv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+.next/
+dist/
+tsconfig.tsbuildinfo
+
+# Datasets, checkpoints, and raw rollout logs
+backend/data/
+backend/logs/
+backend/output/
+backend/runs/
+backend/sft/
+*.safetensors
+*.bin
+*.pt
+*.parquet
+*.tar
+*.tar.gz
+*.zip
+
+# OS & editor junk
+.DS_Store
+.vscode/
+.idea/
+
+# Local runtime caches & logs
+.wrangler/
+.hallmark/
+.openai/
+*.log

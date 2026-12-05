@@ -1,0 +1,14 @@
+{
+  "mode": "step_rpo_pairs",
+  "prompts_total": 600,
+  "prompts_with_mixed_outcomes": 226,
+  "effective_group_ratio": 0.3767,
+  "pairs_written": 665,
+  "divergence_step_histogram": {
+    "0": 658,
+    "1": 7
+  },
+  "loser_kind_histogram": {
+    "wrong_answer": 665
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "mode": "sft_export",
+  "episodes_seen": 800,
+  "episodes_process_verified": 249,
+  "episodes_kept": 247,
+  "turns_written": 1056,
+  "final_turns_written": 247,
+  "dropped_unverified": 551,
+  "dropped_error_obs": 2,
+  "dropped_empty_action": 0,
+  "dropped_no_final": 0
+}

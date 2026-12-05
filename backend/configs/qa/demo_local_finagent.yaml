@@ -1,0 +1,28 @@
+bench: fin_deepsearch_sft
+task_family: deep_search_qa
+dataset: data/docfinqa/test.jsonl
+description: Zero-key local financial agent workbench config using filing_reader, structured_table_reader, free market_data, sec_reader, and calculator.
+agent:
+  max_steps: 12
+  max_tool_calls_per_round: 3
+  tool_timeout_seconds: 45
+  allow_paid_tools: false
+  context_compression_mode: deterministic
+tools:
+  - filing_reader
+  - structured_table_reader
+  - market_data
+  - sec_reader
+  - calculator
+
+prompt:
+  system_constraints: |
+    Solve financial document, table, market-data, and SEC filing analysis questions with verifiable evidence and exact calculations.
+    When the user provides a local filing path, use filing_reader_search_filing and filing_reader_read_chunks to retrieve verbatim financial tables and footnotes.
+    For local PDF/Excel/CSV table files, use structured_table_reader.
+    For global historical stock prices (provider="yahoo"), World Bank macro indicators (provider="world_bank"), or public China market tables (provider="akshare"), use market_data.
+    For known SEC filing URLs, use sec_reader.
+    Always use calculator for arithmetic, growth rates, margins, CAGR, and ratios before calling final_answer.
+    Respond in the same language as the user's question unless a specific format is requested.
+  planning_constraints: |
+    Break down required entities, periods, metrics, units, and formulas. Route to local filing_reader, structured_table_reader, free market_data, or sec_reader, verify numbers with calculator, and finish with final_answer.
