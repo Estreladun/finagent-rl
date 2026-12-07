@@ -1,4 +1,4 @@
-# finagent-rl: Multi-Turn Process-Verified Step-RPO for 7B Financial Agents
+# FinAgent-RL: Multi-Turn Process-Verified Step-RPO for 7B Financial Agents
 
 **Single-GPU (1x A100-40GB) Agentic Post-Training of `Qwen2.5-7B-Instruct` on Long-Context SEC Filing Numerical Reasoning.**
 
