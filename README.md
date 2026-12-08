@@ -122,6 +122,3 @@ bash backend/scripts/rl_finagent/start_cloud_demo.sh /path/to/qwen7b_balanced_e2
 
 ---
 
-## Acknowledgements
-
-The base financial agent runtime, SSE bridge, and interactive web workbench UI build upon the open-source **FIRE Agent / Mint Finance Agent** framework. Our contributions extend it with the deterministic `filing_reader` SEC tool layer, DocFinQA benchmark & process-verification evaluator, zero-empty-turn Qwen2.5 trajectory pipeline, single-GPU memory-efficient Episode SFT + Process-Verified Step-RPO post-training stack, and full 1,072-task empirical evaluation.
